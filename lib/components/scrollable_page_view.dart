@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:job/constants/theme_constant.dart';
 import 'package:job/pages/common_pages/image_view_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -49,7 +50,9 @@ class _ScrollablePageViewState extends State<ScrollablePageView> {
         direction = 0;
       }
 
-      _currentPage += direction;
+      setState(() {
+         _currentPage += direction;
+      });
 
       // print('scrollingLEFT: $direction ,  $_currentPage');
 
@@ -63,39 +66,70 @@ class _ScrollablePageViewState extends State<ScrollablePageView> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: PageView.builder(
-        itemCount: widget.images.length,
-        itemBuilder: (context, index) {
-          return InkWell(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (builder) => ImageViewScreen(
-                    title: 'Image',
-                    imageProvider: NetworkImage(
-                      widget.images[index]['image_url'],
+    return Stack(
+      children: [
+        Container(
+          color: COLOR_BASE,
+          child: PageView.builder(
+            itemCount: widget.images.length,
+            itemBuilder: (context, index) {
+              return InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (builder) => ImageViewScreen(
+                        title: 'Image',
+                        imageProvider: NetworkImage(
+                          widget.images[index]['image_url'],
+                        ),
+                      ),
                     ),
+                  );
+                },
+                child: Hero(
+                  tag: widget.images[index]['image_url'],
+                  child: FadeInImage(
+                    fit: BoxFit.contain,
+                    placeholder: Image.network(
+                      widget.images[index]['thumbnail_url'],
+                    ).image,
+                    image: Image.network(
+                      widget.images[index]['image_url'],
+                    ).image,
                   ),
                 ),
               );
             },
-            child: Hero(
-              tag: widget.images[index]['image_url'],
-              child: FadeInImage(
-                fit: BoxFit.contain,
-                placeholder: Image.network(
-                  widget.images[index]['thumbnail_url'],
-                ).image,
-                image: Image.network(widget.images[index]['image_url']).image,
-              ),
-            ),
-          );
-        },
-        controller: _pageController,
-        allowImplicitScrolling: true,
-      ),
+            controller: _pageController,
+            allowImplicitScrolling: true,
+          ),
+        ),
+
+        Positioned(
+          top: 10,
+          right: 0,
+          left: 0,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(widget.images.length, (index) {
+              return Padding(
+                padding: const EdgeInsets.all(2.0),
+                child: Container(
+                  padding: CONTENT_PADDING,
+                  width: (_currentPage == index) ? 20 : 10,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color:  (_currentPage == index) ? COLOR_PRIMARY : COLOR_GREY,
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(color: COLOR_BLACK)
+                  ),
+                ),
+              );
+            }),
+          ),
+        ),
+      ],
     );
   }
 }

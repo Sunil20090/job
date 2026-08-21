@@ -53,7 +53,7 @@ CREATE TABLE tracking_of_problems(
     problem_id int,
     tracked_by int,
     created_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (problem_id) references problems(id),
+        
     FOREIGN KEY (tracked_by) references users(id)
 );
 

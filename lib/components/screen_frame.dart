@@ -9,9 +9,9 @@ class ScreenFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: Container(
+    return Scaffold(
+      body: SafeArea(
+        child: Container(
           padding: SCREEN_PADDING,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

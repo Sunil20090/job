@@ -24,11 +24,12 @@ class _OtpVerificationState extends State<OtpVerification> {
   void _verifyOtp() {
     String otp = _controllers.map((c) => c.text).join();
 
-    checkFromApi(otp);
+    
 
     if (otp.length == 6) {
       print('Entered OTP: $otp');
       // Add your OTP verification logic here
+      checkFromApi(otp);
     } else {
       ScaffoldMessenger.of(
         context,
