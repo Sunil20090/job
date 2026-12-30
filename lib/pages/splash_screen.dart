@@ -1,6 +1,7 @@
 import 'package:job/constants/image_constant.dart';
 import 'package:job/constants/theme_constant.dart';
 import 'package:job/constants/url_constant.dart';
+import 'package:job/pages/dashboard/acount/auth/login_page.dart';
 import 'package:job/pages/dashboard/dashboard_screen.dart';
 import 'package:job/user/user_service.dart';
 import 'package:job/utils/api_service.dart';
@@ -17,33 +18,45 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    initUser().then((value) {
-      print('user id available $value');
-      moveToDashBoard();
+
+    print("Splash");
+
+    getUser().then((user) {
+      print("Splash $user");
+      if (user != null) {
+        autoLogin();
+      } else {
+        moveToLoginPage();
+      }
     });
   }
 
-  initUser() async {
-    var user = await loadUser();
+  autoLogin() async {
+    var token = await getUserToken();
 
-    if (user == null || user['id'] == null) {
-      ApiResponse response = await getService(URL_GUEST_USER);
+    var username = await getUserName();
+
+    if (token != null) {
+      var body = {"token": token, "username": username};
+
+      ApiResponse response = await postService(URL_USER_LOGIN, body);
+
       print(response.body);
       if (response.isSuccess) {
-        await saveUser(response.body);
-        user = response.body;
-      }
-    } else {
-      ApiResponse response = await postService(URL_USER_DETAIL, {
-        "id": USER_ID,
-      });
-      if (response.isSuccess) {
-        await saveUser(response.body);
-        user = response.body;
+        if (response.body['status']) {
+          moveToDashBoard(response.body['id']);
+        } else {
+          moveToLoginPage();
+        }
       }
     }
+  }
 
-    return user;
+  moveToLoginPage() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (builder) => LoginPage()),
+    );
   }
 
   @override
@@ -69,10 +82,10 @@ class _SplashScreenState extends State<SplashScreen> {
     );
   }
 
-  moveToDashBoard() {
+  moveToDashBoard(int id) {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (builder) => DashboardScreen()),
+      MaterialPageRoute(builder: (builder) => DashboardScreen(userId: id)),
     );
   }
 }

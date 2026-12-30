@@ -30,7 +30,7 @@ class _ReportScreenState extends State<ReportScreen> {
   _initReasons() async {
 
     var body = {
-      "user_id" : USER_ID
+      "user_id" : await getUserId()
     };
 
     setState(() {
@@ -80,7 +80,6 @@ class _ReportScreenState extends State<ReportScreen> {
   }
   
   void postReport(item) {
-    insertScreen(USER_ID, "report_problem", item['id'], item['reason']);
     Navigator.pop(context);
   }
 }

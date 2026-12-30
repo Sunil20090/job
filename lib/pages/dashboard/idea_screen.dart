@@ -26,7 +26,7 @@ class _IdeaScreenState extends State<IdeaScreen> {
   }
 
   _initIdeas() async {
-    var body = {"user_id": USER_ID};
+    var body = {"user_id": await getUserId()};
 
     ApiResponse response = await postService(URL_IDEAS_LIST, body);
 
@@ -40,7 +40,7 @@ class _IdeaScreenState extends State<IdeaScreen> {
   @override
   Widget build(BuildContext context) {
     return ScreenFrame(
-      titleBar: ScreenActionBar(title: 'Ideas ${USER_ID}'),
+      titleBar: ScreenActionBar(title: 'Ideas'),
       body: Container(
         child: Column(
           children: [

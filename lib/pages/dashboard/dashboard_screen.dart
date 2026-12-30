@@ -1,17 +1,16 @@
 import 'package:job/components/profile_thumbnail.dart';
 import 'package:job/constants/theme_constant.dart';
 import 'package:job/pages/dashboard/acount/account_screen.dart';
-import 'package:job/pages/dashboard/idea_screen.dart';
-
+import 'package:job/pages/dashboard/my_jobs/my_jobs.dart';
 import 'package:job/pages/dashboard/problem/problem_screen.dart';
-import 'package:job/user/user_service.dart';
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key});
+  final int userId;
+  const DashboardScreen({super.key, required this.userId});
 
   @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
+State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
@@ -19,22 +18,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   late final List<Widget> _pages;
 
+  String? profileUrl;
+
   @override
   void initState() {
     super.initState();
     _pages = [
       ProblemScreen(),
-      IdeaScreen(),
-      // PlanScreen(),
-      AccountScreen(onChanged: () => setState(() {})),
+      MyJobs(),
+      AccountScreen(
+        user_id: widget.userId,
+        onChanged: (url) {
+          setState(() {
+            profileUrl = url;
+          });
+        },
+      ),
     ];
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        children: _pages, index: _pageIndex),
+      body: IndexedStack(children: _pages, index: _pageIndex),
       bottomNavigationBar: BottomNavigationBar(
         selectedItemColor: COLOR_PRIMARY,
         unselectedItemColor: COLOR_BASE_DARKER,
@@ -47,9 +53,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
         items: [
           BottomNavigationBarItem(
             label: 'Problems',
-            icon: Icon(Icons.work_outline_rounded),
+            icon: Icon(Icons.task),
           ),
-          BottomNavigationBarItem(label: 'Ideas', icon: Icon(Icons.light)),
+          BottomNavigationBarItem(label: 'My Jobs', icon: Icon(Icons.work_outline_rounded)),
           // BottomNavigationBarItem(
           //     label: 'Plans', icon: Icon(Icons.meeting_room)),
           BottomNavigationBarItem(
@@ -57,7 +63,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             icon: ProfileThumbnail(
               width: 32,
               height: 32,
-              thumnail_url: USER_AVATAR_THUMBNAIL_URL,
+              thumnail_url: profileUrl,
             ),
           ),
         ],

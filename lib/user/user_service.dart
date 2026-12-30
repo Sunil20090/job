@@ -1,49 +1,79 @@
 import 'package:job/constants/storage_constant.dart';
 import 'package:job/utils/storage_service.dart';
 
-var USER_ID = 0;
-var USER_NAME = 'GUEST_USER';
-var USER_AVATAR_URL = null;
-var USER_AVATAR_THUMBNAIL_URL = null;
-
 saveUser(body) async {
   var obj = {
     "id": body['id'],
     "username": body['username'],
     "name": body['name'],
     "token": body['token'],
-    "url": body['url'],
-    "thumbnail": body['thumbnail'],
-    "type": body['type'],
   };
-
-  _initUserService(obj);
 
   await saveJson(STORAGE_KEY_USER, obj);
 }
 
-_initUserService(obj) async {
-  USER_ID = obj['id'];
-  USER_NAME = obj['username'];
-  USER_AVATAR_URL = obj['url'];
-  USER_AVATAR_THUMBNAIL_URL = obj['thumbnail'];
+Future<void> saveUserThumbnail(String url) async {
+  var user = await loadJson(STORAGE_KEY_USER);
+
+  user["url"] = url;
+
+  await saveJson(STORAGE_KEY_USER, user);
+
+
+  
+
 }
 
-loadUser() async {
+getUser() async {
+  var obj = await loadJson(STORAGE_KEY_USER);
+  return obj;
+}
+
+Future<String?> getUserToken() async {
   var obj = await loadJson(STORAGE_KEY_USER);
 
-  print('loadUser : $obj');
   if (obj != null) {
-    _initUserService(obj);
+    return obj['token'];
+  } else {
+    return null;
   }
-  return obj;
+}
+
+saveUserToken(String token) async {
+  await saveJson(STORAGE_KEY_USER, {"token": token});
 }
 
 deleteUser() async {
   await deleteJson(STORAGE_KEY_USER);
 }
 
+deleteUserToken() async {
+  await deleteJson(STORAGE_KEY_USER);
+}
+
 Future<int> getUserId() async {
   var obj = await loadJson(STORAGE_KEY_USER);
-  return obj['user_id'];
+  if (obj != null) {
+    return obj['id'];
+  } else {
+    return 0;
+  }
+}
+
+Future<String?> getUserThumbnail() async {
+  var obj = await loadJson(STORAGE_KEY_USER);
+  if (obj != null) {
+    return obj['url'];
+  } else {
+    return null;
+  }
+}
+
+Future<String?> getUserName() async {
+  var obj = await loadJson(STORAGE_KEY_USER);
+  if (obj != null) {
+    return obj['username'];
+  } else {
+    return null;
+  }
 }

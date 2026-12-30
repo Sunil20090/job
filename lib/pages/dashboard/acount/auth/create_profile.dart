@@ -13,7 +13,8 @@ import 'package:flutter/material.dart';
 
 class CreateProfile extends StatefulWidget {
   final dynamic profile;
-  CreateProfile({super.key, this.profile});
+
+  const CreateProfile({super.key, this.profile});
 
   @override
   State<CreateProfile> createState() => _CreateProfileState();
@@ -21,161 +22,504 @@ class CreateProfile extends StatefulWidget {
 
 class _CreateProfileState extends State<CreateProfile> {
   final TextEditingController _nameController = TextEditingController();
+
   final TextEditingController _emailController = TextEditingController();
+
   final TextEditingController _descriptionController = TextEditingController();
+
   final TextEditingController _passwordController = TextEditingController();
+
   final TextEditingController _confirmPasswordController =
       TextEditingController();
 
   bool isLoading = false;
+  bool isSendingOtp = false;
+  bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
 
   @override
   void dispose() {
-    super.dispose();
     _nameController.dispose();
-    _descriptionController.dispose();
-    _confirmPasswordController.dispose();
-    _passwordController.dispose();
     _emailController.dispose();
+    _descriptionController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    final screenWidth = MediaQuery.of(context).size.width;
+
+    final double contentWidth = screenWidth > 650 ? 500 : screenWidth * 0.92;
+
     return ScreenFrame(
       titleBar: ScreenActionBar(title: 'Create Profile'),
-      body: Column(
-        children: [
-          addVerticalSpace(),
-          Column(
-            children: [
-              FloatingLabelEditBox(
-                labelText: 'Name',
-                controller: _nameController,
-              ),
-              addVerticalSpace(),
-              FloatingLabelEditBox(
-                labelText: 'About your skills',
-                maxLines: 4,
-                controller: _descriptionController,
-              ),
-              addVerticalSpace(),
-              FloatingLabelEditBox(
-                labelText: 'Email',
-                controller: _emailController,
-              ),
-              addVerticalSpace(),
-              FloatingLabelEditBox(
-                labelText: 'Password',
-                hideText: true,
-                controller: _passwordController,
-              ),
-              addVerticalSpace(),
-              FloatingLabelEditBox(
-                labelText: 'Confirm Password',
-                controller: _confirmPasswordController,
-              ),
-              addVerticalSpace(DEFAULT_LARGE_SPACE),
-              !isLoading
-                  ? ColoredButton(
-                      radius: 8,
-                      onPressed: () {
-                        postProfile();
-                      },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Create',
-                            style: getTextTheme(color: COLOR_BASE).titleSmall,
-                          ),
-                          addHorizontalSpace(2),
-                          Icon(Icons.check, color: COLOR_BASE),
-                        ],
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: contentWidth),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // -------------------------------------------------
+                  // Profile Icon
+                  // -------------------------------------------------
+                  const SizedBox(height: 10),
+
+                  Center(
+                    child: Container(
+                      width: 80,
+                      height: 80,
+                      decoration: BoxDecoration(
+                        color: COLOR_BASE.withOpacity(0.10),
+                        shape: BoxShape.circle,
                       ),
-                    )
-                  : ColoredButton(
-                      child: SizedBox(
-                        width: 25,
-                        height: 25,
-                        child: CircularProgressIndicator(color: COLOR_BASE),
+                      child: Icon(
+                        Icons.person_outline_rounded,
+                        size: 42,
+                        color: COLOR_BASE,
                       ),
                     ),
-            ],
+                  ),
+
+                  const SizedBox(height: 22),
+
+                  // -------------------------------------------------
+                  // Heading
+                  // -------------------------------------------------
+                  Text(
+                    'Create Your Profile',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Text(
+                    'Tell the community about yourself and your skills',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.grey.shade600,
+                    ),
+                  ),
+
+                  const SizedBox(height: 30),
+
+                  // -------------------------------------------------
+                  // Profile Card
+                  // -------------------------------------------------
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: Colors.grey.shade200),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.05),
+                          blurRadius: 22,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // -------------------------------------------------
+                        // Personal Information
+                        // -------------------------------------------------
+                        Text(
+                          'Personal Information',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+
+                        const SizedBox(height: 5),
+
+                        Text(
+                          'Enter your basic profile information',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+
+                        const SizedBox(height: 20),
+
+                        // Name
+                        FloatingLabelEditBox(
+                          labelText: 'Full Name',
+                          controller: _nameController,
+                        ),
+
+                        const SizedBox(height: 18),
+
+                        // Email
+                        FloatingLabelEditBox(
+                          labelText: 'Email Address',
+                          controller: _emailController,
+                        ),
+
+                        const SizedBox(height: 26),
+
+                        // -------------------------------------------------
+                        // Skills
+                        // -------------------------------------------------
+                        Text(
+                          'Your Skills',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+
+                        const SizedBox(height: 5),
+
+                        Text(
+                          'Describe your skills, experience and expertise',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        FloatingLabelEditBox(
+                          labelText: 'Describe your skills',
+                          maxLines: 5,
+                          controller: _descriptionController,
+                        ),
+
+                        const SizedBox(height: 26),
+
+                        // -------------------------------------------------
+                        // Security
+                        // -------------------------------------------------
+                        Text(
+                          'Account Security',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+
+                        const SizedBox(height: 5),
+
+                        Text(
+                          'Create a secure password for your account',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        // Password
+                        Stack(
+                          alignment: Alignment.centerRight,
+                          children: [
+                            FloatingLabelEditBox(
+                              labelText: 'Password',
+                              hideText: _obscurePassword,
+                              controller: _passwordController,
+                            ),
+
+                            Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: IconButton(
+                                tooltip: _obscurePassword
+                                    ? 'Show password'
+                                    : 'Hide password',
+                                onPressed: () {
+                                  setState(() {
+                                    _obscurePassword = !_obscurePassword;
+                                  });
+                                },
+                                icon: Icon(
+                                  _obscurePassword
+                                      ? Icons.visibility_outlined
+                                      : Icons.visibility_off_outlined,
+                                  size: 21,
+                                  color: Colors.grey.shade600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 18),
+
+                        // Confirm Password
+                        Stack(
+                          alignment: Alignment.centerRight,
+                          children: [
+                            FloatingLabelEditBox(
+                              labelText: 'Confirm Password',
+                              hideText: _obscureConfirmPassword,
+                              controller: _confirmPasswordController,
+                            ),
+
+                            Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: IconButton(
+                                tooltip: _obscureConfirmPassword
+                                    ? 'Show password'
+                                    : 'Hide password',
+                                onPressed: () {
+                                  setState(() {
+                                    _obscureConfirmPassword =
+                                        !_obscureConfirmPassword;
+                                  });
+                                },
+                                icon: Icon(
+                                  _obscureConfirmPassword
+                                      ? Icons.visibility_outlined
+                                      : Icons.visibility_off_outlined,
+                                  size: 21,
+                                  color: Colors.grey.shade600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 30),
+
+                        // -------------------------------------------------
+                        // Create Button
+                        // -------------------------------------------------
+                        SizedBox(
+                          height: 52,
+                          child: ColoredButton(
+                            radius: 10,
+                            onPressed: isLoading ? null : sendOTP,
+                            child: isLoading
+                                ? Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SizedBox(
+                                        width: 22,
+                                        height: 22,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2.5,
+                                          color: COLOR_BASE,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Text(
+                                        'Creating Profile...',
+                                        style: getTextTheme(color: COLOR_BASE)
+                                            .titleSmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                      ),
+                                    ],
+                                  )
+                                : Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        'Create Profile',
+                                        style: getTextTheme(color: COLOR_BASE)
+                                            .titleSmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Icon(
+                                        Icons.arrow_forward_rounded,
+                                        color: COLOR_BASE,
+                                      ),
+                                    ],
+                                  ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // -------------------------------------------------
+                  // Login Link
+                  // -------------------------------------------------
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Already have an account?',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: Colors.grey.shade600,
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: isLoading
+                            ? null
+                            : () {
+                                Navigator.pop(context);
+                              },
+                        child: Text(
+                          'Login',
+                          style: TextStyle(
+                            color: COLOR_BASE,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  // -------------------------------------------------
+                  // Footer
+                  // -------------------------------------------------
+                  Text(
+                    'By creating an account, you agree to our Terms & Privacy Policy.',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: Colors.grey.shade500,
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+                ],
+              ),
+            ),
           ),
-        ],
+        ),
       ),
     );
   }
 
-  formIsValid() {
-    return !(_nameController.text.isEmpty &&
-        _emailController.text.isEmpty &&
-        _passwordController.text.isEmpty &&
-        _confirmPasswordController.text.isEmpty &&
-        _descriptionController.text.isEmpty);
+  // ---------------------------------------------------------------
+  // Validate Form
+  // ---------------------------------------------------------------
+
+  bool formIsValid() {
+    return _nameController.text.trim().isNotEmpty &&
+        _emailController.text.trim().isNotEmpty &&
+        _descriptionController.text.trim().isNotEmpty &&
+        _passwordController.text.isNotEmpty &&
+        _confirmPasswordController.text.isNotEmpty;
   }
 
-  postProfile() async {
+  // ---------------------------------------------------------------
+  // OTP Screen
+  // ---------------------------------------------------------------
+
+  Future<void> sendOTP() async {
+    final name = _nameController.text.trim();
+    final email = _emailController.text.trim().toLowerCase();
+    final description = _descriptionController.text.trim();
+    final password = _passwordController.text;
+    final confirmPassword = _confirmPasswordController.text;
+
+    // Validate form
     if (!formIsValid()) {
-      showAlert(context, 'Alert!', "Complete the form", isError: true);
-      return;
-    } else if (_passwordController.text != _confirmPasswordController.text) {
-      showAlert(context, 'Alert!', "Password do not matched!", isError: true);
-      return;
-    } else if (_emailController.text.contains(' ')) {
       showAlert(
         context,
-        'Alert!',
-        "Email should not contain spaces",
+        'Incomplete Form',
+        'Please complete all the required fields.',
         isError: true,
       );
-      return false;
+      return;
     }
 
-    var payload = {
-      "user_id": USER_ID,
-      "name": _nameController.text,
-      "description": _descriptionController.text,
-      "mail_id": _emailController.text.toLowerCase(),
-      "password": _passwordController.text,
+    // Email validation
+    if (email.contains(' ')) {
+      showAlert(
+        context,
+        'Invalid Email',
+        'Email should not contain spaces.',
+        isError: true,
+      );
+      return;
+    }
+
+    // Password validation
+    if (password.length < 8) {
+      showAlert(
+        context,
+        'Weak Password',
+        'Password must contain at least 8 characters.',
+        isError: true,
+      );
+      return;
+    }
+
+    // Confirm password
+    if (password != confirmPassword) {
+      showAlert(
+        context,
+        'Password Mismatch',
+        'Password and confirm password do not match.',
+        isError: true,
+      );
+      return;
+    }
+
+    final payload = {
+      "name": name,
+      "description": description,
+      "username": email,
+      "password": password,
     };
 
     setState(() {
       isLoading = true;
     });
 
-    ApiResponse response = await postService(URL_CREATE_DATA_PROFILE, payload);
+    try {
+      final ApiResponse response = await postService(URL_CREATE_USER, payload);
 
-    setState(() {
-      isLoading = false;
-    });
-    if (response.isSuccess) {
-      showAlert(
-        context,
-        response.body['heading'],
-        response.body['message'],
-        onDismiss: () async {
-          Navigator.pop(context);
-          Navigator.pushReplacement(
+      print(payload);
+      print(response.body);
+
+      if (!mounted) return;
+
+      if (response.isSuccess) {
+        if (response.body['status']) {
+          Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (builder) => AccountScreen(
-                user_id: USER_ID,
-                onChanged: () => setState(() {}),
+              builder: (context) => OtpVerification(
+                name: name,
+                email: email,
+                description: description,
+                password: password,
               ),
             ),
           );
-        },
-      );
-    } else {
-      showAlert(context, 'Failed!', "The response is failed!");
-    }
-  }
+        }else {
+          showAlert(context, 'Failed!', response.body['message'], isError: true);
+        }
+      } else {
+        showAlert(context, 'Error', 'Service not working', isError: true);
+      }
+    } catch (e) {
+      if (!mounted) return;
 
-  openOTPScreen() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (builder) => OtpVerification()),
-    );
+      showAlert(
+        context,
+        'Something went wrong',
+        'Unable to send OTP. Please try again.',
+        isError: true,
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }
   }
 }

@@ -122,3 +122,27 @@ Future<String> fileToBase64(File file) async {
   String base64 = await file.readAsBytes().then((bytes) => base64Encode(bytes));
   return base64;
 }
+
+
+Widget buildAvatar({
+  String? imageUrl,
+  required String name,
+  required double radius,
+}) {
+  if (imageUrl != null && imageUrl.isNotEmpty) {
+    return CircleAvatar(
+      radius: radius,
+      backgroundImage: NetworkImage(imageUrl),
+    );
+  }
+
+  final letter = name.isNotEmpty ? name[0].toUpperCase() : '?';
+
+  return CircleAvatar(
+    radius: radius,
+    child: Text(
+      letter,
+      style: TextStyle(fontSize: radius * .6, fontWeight: FontWeight.bold),
+    ),
+  );
+}

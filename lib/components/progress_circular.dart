@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 class ProgressCircular extends StatelessWidget {
   final double width, height;
   final Color color;
-  ProgressCircular({
+  const ProgressCircular({
     super.key,
     this.width = 25,
     this.height = 25,
-    this.color = COLOR_BASE,
+    this.color = COLOR_BLACK,
   });
 
   @override

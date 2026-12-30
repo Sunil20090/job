@@ -14,3 +14,14 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+```mermaid
+flowchart TB
+    u[UserClient] --> |Created|p[Problem]
+    p[PROBLEM] --> |Acceptance|b[TASK]
+    p[PROBLEM] --> |Reject|e([END])
+    b[Task] -->|Assign| j[JOB - job id]
+    j[JOB - job id\nend-date\nwork progress status] --> c[Chat]
+    j --> m[Mail]
+
+```

@@ -115,8 +115,6 @@ CREATE TABLE reason_master(
 );
 
 
-
-
 CREATE TABLE employees_of_problems(
     id int PRIMARY KEY auto_increment,
     requirement_id int,

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:job/constants/url_constant.dart';
 import 'package:dio/dio.dart';
 import 'package:http/http.dart' as http;
+import 'package:job/user/user_service.dart';
 
 class ApiResponse {
   final bool isSuccess;
@@ -18,22 +19,32 @@ class ApiResponse {
 }
 
 Future<ApiResponse> postService(String url, dynamic body) async {
-  var request_body = jsonEncode(body);
+  var requestBody = jsonEncode(body);
+  var encoder = JsonEncoder.withIndent(' ');
+  print('url: $url');
+  print('payload: ${encoder.convert(requestBody.toString())}');
+
+  String? token = await getUserToken();
 
   http.Response response = await http.post(
     Uri.parse(url),
-    headers: {"Content-Type": "application/json"},
-    body: request_body,
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer $token",
+    },
+    body: requestBody,
   );
 
-  var reponseBody = response.statusCode == 200
+  var responseBody = response.statusCode == 200
       ? jsonDecode(response.body)
       : response.body;
-  print(
-    'URL: $url \n Payload: $request_body\n  \n Response Body:\n \t$reponseBody',
-  );
+
+  print('url: $url');
+  print('payload: ${encoder.convert(requestBody.toString())}');
+  print('response: ${encoder.convert(responseBody)}');
+
   return ApiResponse(
-    body: reponseBody,
+    body: responseBody,
     isSuccess: response.statusCode == 200,
     response: response,
   );
@@ -44,6 +55,7 @@ Future<ApiResponse> getService(String url) async {
   var reponseBody = response.statusCode == 200
       ? jsonDecode(response.body)
       : response.body;
+      
   return ApiResponse(
     body: reponseBody,
     isSuccess: response.statusCode == 200,
@@ -89,12 +101,17 @@ postWithProgress({
   }
 }
 
-insertScreen(int user_id, String screenName, int reference_id, String event_name) async {
+insertScreen(
+  int user_id,
+  String screenName,
+  int reference_id,
+  String event_name,
+) async {
   var body = {
     "user_id": user_id,
     "screen": screenName,
     "reference_id": reference_id,
-    "event_name" : event_name
+    "event_name": event_name,
   };
   await postService(URL_SCREEN_RECORD, body);
 }

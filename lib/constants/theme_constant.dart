@@ -14,8 +14,8 @@ const Color COLOR_WHITE = Colors.white;
 const Color COLOR_BLACK = Color.fromARGB(255, 34, 34, 34);
 const Color COLOR_GREY = Color.fromARGB(255, 102, 102, 102);
 
-const COLOR_PRIMARY = Color.fromARGB(255, 177, 103, 247);
-const COLOR_SECONDARY = Color.fromARGB(255, 192, 124, 255);
+const COLOR_PRIMARY =  Color.fromARGB(255, 25, 118, 210);
+const COLOR_SECONDARY =  Color.fromARGB(255, 139, 139, 139);
 const COLOR_BASE = Color.fromARGB(255, 229, 217, 241);
 const COLOR_BASE_DARKER = Color.fromARGB(255, 226, 226, 226);
 
@@ -32,6 +32,15 @@ const EdgeInsets SCREEN_PADDING =
     EdgeInsets.symmetric(horizontal: 8, vertical: 14);
 
 const double CONTENT_PADDING_VALUE = 8;
+
+
+class ThemeColor{
+  static const Color primaryBlue = Color(0xFF1976D2);
+  static const Color backgroundColor = Color(0xFFF5F6F8);
+  static const Color textColor = Color(0xFF202B3C);
+  static const Color secondaryText = Color(0xFF858B95);
+}
+
 
 getTransitionBuilder() {
   return (context, animation, secondaryAnimation, child) {

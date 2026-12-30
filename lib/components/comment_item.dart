@@ -21,13 +21,10 @@ class CommentItem extends StatefulWidget {
 
 class _CommentItemState extends State<CommentItem> {
   Color avatarBorder = Colors.black;
-  bool isSameUser = false;
 
   @override
   void initState() {
     super.initState();
-
-    isSameUser = widget.comment['commented_by'] == USER_ID;
   }
 
   @override

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "412811864992",
+    "project_id": "mini-job-2f6d1",
+    "storage_bucket": "mini-job-2f6d1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:412811864992:android:9edafdca37b4f4ffb852c5",
+        "android_client_info": {
+          "package_name": "com.trom.job"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "412811864992-b9ek2fr134f729uu5vnc5icjd04omns2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.trom.job",
+            "certificate_hash": "a1b2c3f4e5c6112230411560708899aabbecddee"
+          }
+        },
+        {
+          "client_id": "412811864992-hqihcbrphht7qkrhlg7trd2acfhgiqea.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2_WShrt8142YoF6DFeEm7kFiD3gD9OVM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "412811864992-fl6qe2otgkrhod85g8u4shq710558sr6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

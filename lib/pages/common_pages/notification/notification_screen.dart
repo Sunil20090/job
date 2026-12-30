@@ -21,11 +21,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
   void initState() {
     super.initState();
     initNotificaitonList();
-    insertScreen(USER_ID, 'notification', 0, "screen_open");
+    
   }
 
   initNotificaitonList() async {
-    var body = {"user_id": USER_ID};
+    var body = {"user_id": await getUserId()};
 
     ApiResponse response = await postService(URL_USER_NOTIFICATION_LIST, body);
 
